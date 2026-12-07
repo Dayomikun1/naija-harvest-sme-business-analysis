@@ -1,0 +1,7 @@
+"TableName","Actual","Expected"
+"Products","4","4"
+"Customers","30","30"
+"Sales","2500","2500"
+"Production","96","96"
+"Inventory","96","96"
+"Expenses","240","240"

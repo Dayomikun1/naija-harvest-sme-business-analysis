@@ -1,0 +1,8 @@
+ID,Priority,Driver,Evidence,Status,ProposedOwner,ValidationAction,KPI,Days
+RC01,P1,Operating expense growth,NGN 10.06m increase explains 71.02% of loss deterioration,Verified accounting driver,Finance and HR,Review payroll leases and utility invoices,Operating expenses,30
+RC02,P1,Lower order frequency,Orders fell from 1317 to 1183 with 30 purchasing customers both years,Verified association,Sales,Interview institutional and wholesale accounts,Orders per customer,30
+RC03,P2,Product revenue decline,Plantain and Cassava combined decline NGN 11.70m,Verified concentration,Commercial,Review SKU demand and lost orders,Revenue and gross profit by SKU,45
+RC04,P2,Geographic revenue decline,Enugu Abuja Kano largest declines,Verified concentration,Commercial,Compare account activity and distribution,Revenue by state,45
+RC05,P2,Inventory accumulation,Closing stock increased from 1706 to 2269,Verified symptom,Operations,Review ageing and demand forecasts,Closing stock and service level,45
+RC06,P3,Revenue per unit and mix,NGN 0.89m adverse revenue effect,Verified aggregate driver,Finance,Separate SKU price and mix effects,Revenue per unit and gross margin,60
+RC07,Investigate,Underlying market and management causes,No direct evidence for inflation competition or budgeting failures,Unverified hypothesis,Management,Obtain market data budgets and interviews,Documented causal evidence,60

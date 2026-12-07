@@ -1,0 +1,15 @@
+USE NaijaHarvestFoods;
+GO
+-- Phase D: read-only reproducible evidence
+SELECT YEAR(InvoiceDate) Yr, COUNT(DISTINCT CustomerID) Customers, COUNT(DISTINCT InvoiceID) Orders, SUM(QuantitySold) Units, SUM(QuantitySold*UnitSellingPrice_NGN-DiscountAmount_NGN) Revenue, SUM(QuantitySold*UnitCostAtSale_NGN) COGS FROM dbo.Sales GROUP BY YEAR(InvoiceDate);
+SELECT YEAR(s.InvoiceDate) Yr,p.ProductName,SUM(s.QuantitySold) Units,SUM(s.QuantitySold*s.UnitSellingPrice_NGN-s.DiscountAmount_NGN) Revenue,SUM(s.QuantitySold*(s.UnitSellingPrice_NGN-s.UnitCostAtSale_NGN)-s.DiscountAmount_NGN) GP FROM dbo.Sales s JOIN dbo.Products p ON s.ProductID=p.ProductID GROUP BY YEAR(s.InvoiceDate),p.ProductName;
+SELECT YEAR(s.InvoiceDate) Yr,c.CustomerType,COUNT(DISTINCT s.CustomerID) Customers,COUNT(DISTINCT s.InvoiceID) Orders,SUM(s.QuantitySold) Units,SUM(s.QuantitySold*s.UnitSellingPrice_NGN-s.DiscountAmount_NGN) Revenue FROM dbo.Sales s JOIN dbo.Customers c ON s.CustomerID=c.CustomerID GROUP BY YEAR(s.InvoiceDate),c.CustomerType;
+SELECT YEAR(s.InvoiceDate) Yr,c.State,SUM(s.QuantitySold*s.UnitSellingPrice_NGN-s.DiscountAmount_NGN) Revenue FROM dbo.Sales s JOIN dbo.Customers c ON s.CustomerID=c.CustomerID GROUP BY YEAR(s.InvoiceDate),c.State;
+SELECT ExpenseCategory,SUM(CASE WHEN YEAR(Month)=2024 THEN Amount_NGN ELSE 0 END) Y2024,SUM(CASE WHEN YEAR(Month)=2025 THEN Amount_NGN ELSE 0 END) Y2025 FROM dbo.Expenses GROUP BY ExpenseCategory ORDER BY SUM(Amount_NGN) DESC;
+SELECT YEAR(Month) Yr,CostType,SUM(Amount_NGN) Expenses FROM dbo.Expenses GROUP BY YEAR(Month),CostType;
+SELECT YEAR(Month) Yr,SUM(UnitsProduced) Produced,SUM(UnitsRejected) Rejected,SUM(ProductionHours) Hours FROM dbo.Production GROUP BY YEAR(Month);
+SELECT YEAR(Month) Yr,SUM(StockWriteOffs) WriteOffs,SUM(ProductionReceipts) Receipts,SUM(UnitsSold) Sold FROM dbo.Inventory GROUP BY YEAR(Month);
+WITH s AS (SELECT DATEFROMPARTS(YEAR(InvoiceDate),MONTH(InvoiceDate),1) M,SUM(QuantitySold*UnitSellingPrice_NGN-DiscountAmount_NGN) R,SUM(QuantitySold*(UnitSellingPrice_NGN-UnitCostAtSale_NGN)-DiscountAmount_NGN) G FROM dbo.Sales GROUP BY DATEFROMPARTS(YEAR(InvoiceDate),MONTH(InvoiceDate),1)), e AS (SELECT Month M,SUM(Amount_NGN) E FROM dbo.Expenses GROUP BY Month) SELECT s.M,R,G,E,G-E OP FROM s JOIN e ON s.M=e.M ORDER BY s.M;
+SELECT COUNT(*) InventoryBalanceErrors FROM dbo.Inventory WHERE OpeningStock+ProductionReceipts-UnitsSold-StockWriteOffs<>ClosingStock;
+WITH s AS (SELECT DATEFROMPARTS(YEAR(InvoiceDate),MONTH(InvoiceDate),1) M,ProductID,SUM(QuantitySold) Q FROM dbo.Sales GROUP BY DATEFROMPARTS(YEAR(InvoiceDate),MONTH(InvoiceDate),1),ProductID) SELECT COUNT(*) SalesInventoryErrors FROM s FULL JOIN dbo.Inventory i ON s.M=i.Month AND s.ProductID=i.ProductID WHERE s.Q IS NULL OR i.UnitsSold IS NULL OR s.Q<>i.UnitsSold;
+SELECT COUNT(*) ProductionInventoryErrors FROM dbo.Production p FULL JOIN dbo.Inventory i ON p.Month=i.Month AND p.ProductID=i.ProductID WHERE p.ProductID IS NULL OR i.ProductID IS NULL OR p.UnitsProduced-p.UnitsRejected<>i.ProductionReceipts;

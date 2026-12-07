@@ -1,0 +1,1 @@
+Connect localhost\SQLEXPRESS / NaijaHarvestFoods. Run 01 and 02 only on a new database, 02B for empty tables, 03 validation, 13 view, then 04-12. Results in Query_Results. Update local CSV paths as needed.

@@ -1,0 +1,188 @@
+﻿Total Gross Sales = 
+SUM(Sales[GrossSales_NGN])
+
+Net Revenue = 
+SUM(Sales[NetRevenue_NGN])
+
+Total Discounts = 
+SUM(Sales[DiscountAmount_NGN])
+
+Units Sold = 
+SUM(Sales[QuantitySold])
+
+Total Orders = 
+DISTINCTCOUNT(Sales[InvoiceID])
+
+Average Order Value = 
+DIVIDE([Net Revenue], [Total Orders], 0)
+
+Average Revenue Per Unit = 
+DIVIDE([Net Revenue], [Units Sold], 0)
+
+COGS = 
+SUM(Sales[EstimatedCOGS_NGN])
+
+Gross Profit = 
+[Net Revenue] - [COGS]
+
+Gross Margin = 
+DIVIDE([Gross Profit], [Net Revenue], 0)
+
+Expenses Total = 
+SUM(Expenses[Amount_NGN])
+
+Operating Profit = 
+[Gross Profit] - [Expenses Total]
+
+Operating Margin = 
+DIVIDE([Operating Profit], [Net Revenue], 0)
+
+Expense Ratio = 
+DIVIDE([Expenses Total], [Net Revenue], 0)
+
+Revenue PY = 
+CALCULATE(
+    [Net Revenue],
+    SAMEPERIODLASTYEAR('Calendar'[Date])
+)
+
+Revenue YoY = 
+IF(
+    ISBLANK([Revenue PY]),
+    BLANK(),
+    DIVIDE(
+        [Net Revenue] - [Revenue PY],
+        [Revenue PY]
+    )
+)
+
+Revenue PM = 
+CALCULATE(
+    [Net Revenue],
+    DATEADD('Calendar'[Date], -1, MONTH)
+)
+
+Revenue MoM = 
+IF(
+    ISBLANK([Revenue PM]),
+    BLANK(),
+    DIVIDE(
+        [Net Revenue] - [Revenue PM],
+        [Revenue PM]
+    )
+)
+
+Purchasing Customers = 
+DISTINCTCOUNT(Sales[CustomerID])
+
+Revenue Per Customer = 
+DIVIDE(
+    [Net Revenue],
+    [Purchasing Customers],
+    0
+)
+
+Gross Profit Per Customer = 
+DIVIDE(
+    [Gross Profit],
+    [Purchasing Customers],
+    0
+)
+
+Units Produced = 
+SUM(Production[UnitsProduced])
+
+Units Rejected = 
+SUM(Production[UnitsRejected])
+
+Accepted Units = 
+[Units Produced] - [Units Rejected]
+
+Rejection Rate = 
+DIVIDE([Units Rejected], [Units Produced], 0)
+
+Acceptance Rate = 
+DIVIDE([Accepted Units], [Units Produced], 0)
+
+Production Hours = 
+SUM(Production[ProductionHours])
+
+Accepted Units Per Hour = 
+DIVIDE([Accepted Units], [Production Hours], 0)
+
+Production Batches = 
+SUM(Production[ProductionBatchCount])
+
+Accepted Units Per Batch = 
+DIVIDE([Accepted Units], [Production Batches], 0)
+
+Stock Write-Offs = 
+SUM(Inventory[StockWriteOffs])
+
+Production Receipts = 
+SUM(Inventory[ProductionReceipts])
+
+Closing Stock = 
+VAR LastMonth = MAX(Inventory[Month])
+RETURN
+    CALCULATE(
+        SUM(Inventory[ClosingStock]),
+        Inventory[Month] = LastMonth
+    )
+
+Opening Stock = 
+VAR FirstMonth = MIN(Inventory[Month])
+RETURN
+    CALCULATE(
+        SUM(Inventory[OpeningStock]),
+        Inventory[Month] = FirstMonth
+    )
+
+Stock Write-Off Rate = 
+DIVIDE(
+    [Stock Write-Offs],
+    [Opening Stock] + [Production Receipts],
+    0
+)
+
+Fixed Expenses = 
+CALCULATE(
+    [Expenses Total],
+    Expenses[CostType] = "Fixed"
+)
+
+Variable Expenses = 
+CALCULATE(
+    [Expenses Total],
+    Expenses[CostType] = "Variable"
+)
+
+Fixed Expense Share = 
+DIVIDE([Fixed Expenses], [Expenses Total], 0)
+
+Expenses PY = 
+CALCULATE(
+    [Expenses Total],
+    SAMEPERIODLASTYEAR('Calendar'[Date])
+)
+
+Expense YoY Growth = 
+IF(
+    ISBLANK([Expenses PY]),
+    BLANK(),
+    DIVIDE(
+        [Expenses Total] - [Expenses PY],
+        [Expenses PY]
+    )
+)
+
+Customer Revenue Contribution = 
+DIVIDE(
+    [Net Revenue],
+    CALCULATE(
+        [Net Revenue],
+        ALLSELECTED(Customers[CustomerType])
+    ),
+    0
+)
+

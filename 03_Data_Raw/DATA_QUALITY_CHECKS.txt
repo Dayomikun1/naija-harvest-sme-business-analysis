@@ -1,0 +1,5 @@
+FINAL INITIAL DATA QUALITY STATUS — 23 NOV 2026
+
+All 14 detailed validation checks passed after correcting the inventory generation lookup.
+See DATA_QUALITY_PROFILE.csv for the individual checks and DATA_QUALITY_REVIEW.md for explanation.
+The first profile identified blank Inventory.UnitsSold values; the PowerShell generator was corrected and all six synthetic tables regenerated. The final checks show zero blank UnitsSold values, zero inventory arithmetic exceptions and zero monthly inventory-to-sales mismatches.

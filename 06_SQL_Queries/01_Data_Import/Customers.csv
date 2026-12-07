@@ -1,0 +1,31 @@
+﻿CustomerID,CustomerName,CustomerType,State,AcquisitionChannel,CustomerStartDate,CustomerStatus
+C001,Customer Account 01,Institutional,Lagos,Direct Sales,2023-01-01,Active
+C002,Customer Account 02,Institutional,Ogun,Online,2023-01-01,Active
+C003,Customer Account 03,Institutional,Oyo,Referral,2023-01-01,Active
+C004,Customer Account 04,Wholesaler,Abuja,Distributor,2023-01-01,Active
+C005,Customer Account 05,Wholesaler,Rivers,Distributor,2023-01-01,Active
+C006,Customer Account 06,Retailer,Kano,Direct Sales,2023-01-01,Active
+C007,Customer Account 07,Retailer,Delta,Online,2023-01-01,Active
+C008,Customer Account 08,Retailer,Edo,Direct Sales,2023-01-01,Active
+C009,Customer Account 09,Wholesaler,Enugu,Direct Sales,2023-01-01,Active
+C010,Customer Account 10,Wholesaler,Kaduna,Referral,2023-01-01,Active
+C011,Customer Account 11,Wholesaler,Lagos,Referral,2023-01-01,Active
+C012,Customer Account 12,Wholesaler,Ogun,Referral,2023-01-01,Active
+C013,Customer Account 13,Retailer,Oyo,Online,2023-01-01,Active
+C014,Customer Account 14,Institutional,Abuja,Direct Sales,2023-01-01,Active
+C015,Customer Account 15,Institutional,Rivers,Direct Sales,2023-01-01,Active
+C016,Customer Account 16,Retailer,Kano,Direct Sales,2023-01-01,Active
+C017,Customer Account 17,Wholesaler,Delta,Online,2023-01-01,Active
+C018,Customer Account 18,Retailer,Edo,Referral,2023-01-01,Active
+C019,Customer Account 19,Retailer,Enugu,Direct Sales,2023-01-01,Active
+C020,Customer Account 20,Wholesaler,Kaduna,Distributor,2023-01-01,Active
+C021,Customer Account 21,Institutional,Lagos,Distributor,2023-01-01,Active
+C022,Customer Account 22,Wholesaler,Ogun,Online,2023-01-01,Active
+C023,Customer Account 23,Retailer,Oyo,Online,2023-01-01,Active
+C024,Customer Account 24,Wholesaler,Abuja,Direct Sales,2023-01-01,Active
+C025,Customer Account 25,Wholesaler,Rivers,Online,2023-01-01,Active
+C026,Customer Account 26,Institutional,Kano,Referral,2023-01-01,Active
+C027,Customer Account 27,Retailer,Delta,Distributor,2023-01-01,Active
+C028,Customer Account 28,Institutional,Edo,Direct Sales,2023-01-01,Active
+C029,Customer Account 29,Wholesaler,Enugu,Direct Sales,2023-01-01,Active
+C030,Customer Account 30,Retailer,Kaduna,Online,2023-01-01,Active

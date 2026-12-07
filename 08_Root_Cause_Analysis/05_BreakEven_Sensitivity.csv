@@ -1,0 +1,4 @@
+Scenario,Revenue_NGN,GrossMargin,OperatingExpenses_NGN,EstimatedOperatingProfit_NGN,Assumption
+2025 actual,110917757.01,0.35630672,82439120.89,-42918378.65,Actual synthetic results
+Revenue-only break-even,231371220.80,0.35630672,82439120.89,0,Unchanged gross margin and expenses
+Expense-only break-even,110917757.01,0.35630672,39520742.24,0,Unchanged revenue and gross margin
